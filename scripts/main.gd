@@ -6,8 +6,8 @@ const TILE_STEP_X := 46.73385
 const TILE_STEP_Z := 45.217327
 const COLLISION_OFFSET := Vector3(-42.74356, 0.0, -6.7110176)
 const GROUND_MESH_OFFSET := Vector3(-42.74356, 14.913242, -6.7110176)
-const RESOURCE_HEIGHT := 26.0
 const PLAYER_HEIGHT := 16.0
+const RESOURCE_OFFSET := Vector3(-42.74356, 16.913242, -6.7110176)
 const RESOURCE_TYPES := [&"Ore_0", &"Ore_1", &"Tree_0"]
 
 const RESOURCE_MESHES := {
@@ -72,7 +72,9 @@ func _build_platform_slot(row: int, column: int) -> Dictionary:
 
 	var resource_pivot := Node3D.new()
 	resource_pivot.name = "ResourcePivot"
-	resource_pivot.position = Vector3(0.0, RESOURCE_HEIGHT, 0.0)
+	# Resource meshes need the same local X/Z offset as the platform mesh,
+	# otherwise they appear shifted relative to the tile.
+	resource_pivot.position = RESOURCE_OFFSET
 	root.add_child(resource_pivot)
 
 	var resource_mesh := MeshInstance3D.new()
