@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dq3pq1m44s66x"]
+
+[ext_resource type="PackedScene" uid="uid://cqubtl525e6mn" path="res://platforms.tscn" id="1_ig7tw"]
+
+[node name="Main" type="Node" unique_id=1674568850]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2049146905]
+transform = Transform3D(-0.52262634, 0.5431146, -0.65718204, -0.792454, -0.59376544, 0.13949655, -0.3144494, 0.5936911, 0.7407108, 47.882183, 23.956879, 0)
+shadow_enabled = true
+
+[node name="Platforms" parent="." unique_id=624280265 instance=ExtResource("1_ig7tw")]
+
+[node name="CameraPivot" type="Marker3D" parent="." unique_id=561237444]
+transform = Transform3D(0.9533629, -0.25144246, 0.16696142, 0.22485588, 0.9606884, 0.16284359, -0.20134377, -0.117706776, 0.97242266, 19.203598, 11.228256, 0)
+gizmo_extents = 0.51
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=632428961]
+transform = Transform3D(-0.11295423, -0.6437268, 0.75687325, 0.08902489, 0.7521276, 0.65297675, -0.9896039, 0.14113703, -0.027648302, 75.878914, 46.461845, -11.762409)
+fov = 61.6
+near = 0.091
