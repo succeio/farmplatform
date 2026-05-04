@@ -1,8 +1,19 @@
 [gd_scene format=3 uid="uid://dq3pq1m44s66x"]
 
 [ext_resource type="PackedScene" uid="uid://cqubtl525e6mn" path="res://platforms.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bai8cijgqyh4j" path="res://player.tscn" id="2_7b6ij"]
+[ext_resource type="Script" uid="uid://cvpep1aa1xnrh" path="res://scripts/main.gd" id="3_3ffqk"]
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 1
+background_color = Color(0.22241238, 0.25435197, 0.23249857, 0.36862746)
+background_energy_multiplier = 5.25
+ambient_light_color = Color(0.8, 0.15686275, 0.44313726, 0.22352941)
+ambient_light_energy = 0.66
+fog_enabled = true
 
 [node name="Main" type="Node" unique_id=1674568850]
+script = ExtResource("3_3ffqk")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2049146905]
 transform = Transform3D(-0.52262634, 0.5431146, -0.65718204, -0.792454, -0.59376544, 0.13949655, -0.3144494, 0.5936911, 0.7407108, 47.882183, 23.956879, 0)
@@ -10,11 +21,15 @@ shadow_enabled = true
 
 [node name="Platforms" parent="." unique_id=624280265 instance=ExtResource("1_ig7tw")]
 
+[node name="Player" parent="." unique_id=1194300209 instance=ExtResource("2_7b6ij")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 12.096764, 0)
+
 [node name="CameraPivot" type="Marker3D" parent="." unique_id=561237444]
-transform = Transform3D(0.9533629, -0.25144246, 0.16696142, 0.22485588, 0.9606884, 0.16284359, -0.20134377, -0.117706776, 0.97242266, 19.203598, 11.228256, 0)
+transform = Transform3D(-0.21627866, -0.011789579, -0.9762602, 0.00032045046, 0.9999266, -0.0121465875, 0.97633123, -0.0029400513, -0.21625887, -1.7888412, 20.184427, 76.99271)
 gizmo_extents = 0.51
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=632428961]
-transform = Transform3D(-0.11295423, -0.6437268, 0.75687325, 0.08902489, 0.7521276, 0.65297675, -0.9896039, 0.14113703, -0.027648302, 75.878914, 46.461845, -11.762409)
-fov = 61.6
+transform = Transform3D(-0.14624727, -0.83549196, 0.52968454, 0.08560801, 0.5227433, 0.8481803, -0.9855373, 0.16938949, -0.004924841, -17.478836, 73.98837, 9.428577)
+environment = SubResource("Environment_h2yge")
+fov = 50.62929
 near = 0.091

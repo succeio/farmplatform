@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bai8cijgqyh4j"]
+
+[ext_resource type="ArrayMesh" uid="uid://cm4lucyp8gp6i" path="res://voxels/pers-0.vox" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bg8tew30nbv1e" path="res://scripts/player_controller.gd" id="2_tpjp8"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_onrkg"]
+
+[node name="Player" type="CharacterBody3D" unique_id=521297835]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+script = ExtResource("2_tpjp8")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1172539238]
+
+[node name="Pers0" type="MeshInstance3D" parent="Pivot" unique_id=1712791717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36231995, 5.890826, -0.911417)
+mesh = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=490808921]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 4.5547614, 0)
+shape = SubResource("SphereShape3D_onrkg")
